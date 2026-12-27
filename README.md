@@ -1,41 +1,45 @@
-# Survey Management Web Application
+# Survey web app
 
-A full-stack web application for creating, managing, and completing surveys. Administrators can design surveys with open and closed questions, while users can browse and submit responses anonymously.
+Authors set answer limits and review submissions. Respondents choose a username and fill in a survey without creating an account.
 
-## Tech Stack
+![Survey interface](screen.png)
 
-- **Frontend:** React, React Router, React Bootstrap
-- **Backend:** Node.js, Express
-- **Database:** SQLite
-- **Auth:** Passport.js (session-based)
+## Run locally
 
-## Features
+Start the [Express server](server/server.js) and [React client](client/src/API.js) in separate terminals from the repository root.
 
-- **Admin panel** — create surveys with open-ended and multiple-choice questions, view all responses per survey
-- **Public access** — browse available surveys, submit responses with a username
-- **Authentication** — session-based login for admin users
-- **REST API** — full CRUD operations for surveys, questions, and answers
+```sh
+cd server
+npm ci
+npm start
+```
 
-## Screenshot
+```sh
+cd client
+npm ci
+npm start
+```
 
-<img src="screen.png" width="700"/>
+Open [localhost:3000](http://localhost:3000). The client forwards API requests to port 3001. Check the server separately at [the survey list](http://localhost:3001/api/surveys).
+
+The server writes to the bundled [SQLite database](server/mydb.db). Use fictional responses in a local copy. Some response endpoints are accessible without signing in.
 
 ## API Reference
 
 | Method | Endpoint | Description |
 |--------|----------|-------------|
 | GET | `/api/surveys` | List all surveys |
-| GET | `/api/questions/?surveyID=` | Get questions for a survey |
-| GET | `/api/answers/?surveyID=` | Get answers for a survey |
-| GET | `/api/username/?surveyID=` | Get users who completed a survey |
-| GET | `/api/multipleanswers/?questionID=` | Get options for a closed question |
-| GET | `/api/compiled` | Get total completed surveys count |
+| GET | `/api/questions?id=` | Get questions for a survey |
+| GET | `/api/answers?Sid=` | Get answers for a survey |
+| GET | `/api/username?id=` | Get users who completed a survey |
+| GET | `/api/multipleanswers?id=` | Get options for a closed question |
+| GET | `/api/compiled?id=` | Get total completed surveys count |
 | POST | `/api/surveys` | Create a new survey |
 | POST | `/api/questions` | Add a question to a survey |
 | POST | `/api/answers` | Submit an answer |
 | POST | `/api/multipleanswers` | Add a closed-question option |
 | POST | `/api/comp` | Record a survey completion |
-| PUT | `/api/surveys/:id` | Update survey compilation count |
+| PUT | `/api/surveys/` | Update survey compilation count |
 | POST | `/api/sessions` | Login |
 | GET | `/api/sessions/current` | Get current user session |
 | DELETE | `/api/sessions/current` | Logout |
@@ -62,13 +66,3 @@ A full-stack web application for creating, managing, and completing surveys. Adm
 | `VisualizeForm` | SurveyForms.js | Response viewer (admin) |
 | `AddSurvey` | SurveyForms.js | Survey creation form (admin) |
 | `LoginForm` | MyForms.js | Admin login form |
-
-## Project Structure
-
-```
-Web-application-exam/
-├── client/          # React frontend
-├── server/          # Express backend + SQLite
-├── screen.png       # Application screenshot
-└── README.md
-```
